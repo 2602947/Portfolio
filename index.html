@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Zahid - BSCS Student</title>
+<meta name="description" content="Muhammad Zahid, BSCS student at Air University, focused on cybersecurity and web development.">
+<meta name="theme-color" content="#1f78d1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%231d6fd0%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2715%27 font-family=%27sans-serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3EMZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Source art for the guide. It is drawn once, given the dotted look, and turned into bitmaps at load. -->
+<svg id="art" width="0" height="0" style="display:none" aria-hidden="true">
+  <defs>
+    <filter id="dither" filterUnits="userSpaceOnUse" x="-200" y="-120" width="900" height="900" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="g"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="ng"/>
+      <feComposite in="g" in2="ng" operator="arithmetic" k1="0" k2="1" k3="2.2" k4="-1.1" result="m"/>
+      <feComponentTransfer in="m" result="t"><feFuncR type="discrete" tableValues="0 1"/><feFuncG type="discrete" tableValues="0 1"/><feFuncB type="discrete" tableValues="0 1"/></feComponentTransfer>
+      <feComposite in="t" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <radialGradient id="gh" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#d4d4d4"/><stop offset="1" stop-color="#7a7a7a"/></radialGradient>
+    <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0d0d0"/><stop offset="1" stop-color="#5a5a5a"/></linearGradient>
+    <radialGradient id="gr" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#7a7a7a"/><stop offset="1" stop-color="#1c1c1c"/></radialGradient>
+  </defs>
+  <g id="a-body">
+    <path d="M60 440Q60 336 130 314Q200 296 270 314Q340 336 340 440Z" fill="url(#gb)"/>
+    <rect x="168" y="262" width="64" height="62" rx="26" fill="url(#gh)"/>
+    <path d="M146 316Q200 352 254 316L248 300Q200 330 152 300Z" fill="#8a8a8a" stroke="#444" stroke-width="3"/>
+  </g>
+  <g id="a-armU">
+    <path d="M274 338C272 380 274 412 278 440L322 440C326 412 328 380 326 338Z" fill="url(#gb)" stroke="#444" stroke-width="3"/>
+    <circle cx="300" cy="340" r="27" fill="url(#gb)" stroke="#444" stroke-width="3"/>
+    <circle cx="300" cy="440" r="22" fill="url(#gb)" stroke="#444" stroke-width="3"/>
+  </g>
+  <g id="a-armF">
+    <path d="M280 436L320 436L316 522L284 522Z" fill="url(#gb)" stroke="#444" stroke-width="3"/>
+    <rect x="278" y="514" width="44" height="16" rx="6" fill="#777" stroke="#333" stroke-width="3"/>
+    <rect x="283" y="526" width="34" height="38" rx="15" fill="url(#gh)"/>
+    <rect x="302" y="552" width="14" height="52" rx="7" fill="url(#gh)" stroke="#555" stroke-width="2"/>
+    <rect x="283" y="552" width="18" height="28" rx="9" fill="url(#gh)" stroke="#555" stroke-width="2"/>
+    <path d="M286 561h12M286 569h12" stroke="#555" stroke-width="2" fill="none"/>
+    <ellipse cx="321" cy="548" rx="8" ry="15" transform="rotate(18 321 548)" fill="url(#gh)" stroke="#555" stroke-width="2"/>
+  </g>
+  <g id="a-head">
+    <ellipse cx="200" cy="196" rx="112" ry="112" fill="url(#gh)"/>
+    <g fill="url(#gr)">
+      <circle cx="104" cy="150" r="30"/><circle cx="96" cy="196" r="28"/>
+      <circle cx="122" cy="108" r="36"/><circle cx="168" cy="82" r="40"/>
+      <circle cx="222" cy="78" r="42"/><circle cx="274" cy="96" r="38"/>
+      <circle cx="306" cy="144" r="30"/><circle cx="304" cy="196" r="28"/>
+    </g>
+    <ellipse cx="200" cy="112" rx="96" ry="26" fill="url(#gr)"/>
+  </g>
+  </svg>
+
+<!-- The guide, built from separate layers so every move is a cheap GPU transform -->
+<div class="char" id="char" data-outfit="none" aria-hidden="true">
+  <div class="clip" id="clip"><div class="rig" id="rig">
+    <img class="ly" data-art="body" alt="" draggable="false">
+    <div class="wrap" id="arm"><img class="ly" data-art="armU" alt="" draggable="false"><div class="wrap" id="fore"><img class="ly" data-art="armF" alt="" draggable="false"></div></div>
+    <div class="wrap" id="head">
+      <div class="wrap" id="skull"><img class="ly" data-art="head" alt="" draggable="false"></div>
+      <div class="wrap" id="face">
+        <svg class="wrap" id="eyes" viewBox="0 0 400 440"><ellipse class="eye" cx="160" cy="200" rx="15" ry="23" fill="#0a0a0a"/><ellipse class="eye" cx="240" cy="200" rx="15" ry="23" fill="#0a0a0a"/><circle cx="165" cy="190" r="5" fill="#fff"/><circle cx="245" cy="190" r="5" fill="#fff"/></svg>
+        <svg class="wrap" viewBox="0 0 400 440"><path d="M138 160Q160 148 184 158M216 158Q240 148 262 160" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/><path d="M200 205q-6 14 2 17" fill="none" stroke="#555" stroke-width="3" stroke-linecap="round"/><path id="smile" d="M168 236Q200 268 232 236Q226 258 200 262Q174 258 168 236Z" fill="#111"/><ellipse id="mo" cx="200" cy="252" rx="13" ry="17" fill="#111"/><g id="glasses" fill="none" stroke="#111" stroke-width="7"><circle cx="160" cy="200" r="34"/><circle cx="240" cy="200" r="34"/><path d="M194 198h12M126 194l-16-6M274 194l16-6"/></g></svg>
+        <div class="hit hh"></div>
+      </div>
+    </div>
+    <div class="hit hb"></div>
+  </div></div>
+</div>
+<div class="bubble" id="bubble"></div>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="brand"><span class="mono">MZ</span><span>Muhammad Zahid</span></a>
+  <div class="links-n"><a href="#about" data-n="about">About</a><a href="#work" data-n="work">Work</a><a href="#skills" data-n="skills">Toolbox</a><a href="#journey" data-n="journey">Journey</a></div>
+  <a href="#contact" class="pill mag" data-n="contact">Get in touch</a>
+</nav>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+
+<main id="main">
+  <section class="hero" id="hero" data-side="right" data-pose="idle" data-outfit="none" data-say="Hello, I am Zahid. Scroll to see my work.">
+    <div class="hero-in">
+      <p class="hero-eyebrow">Computer Science student &middot; Air University, Pakistan</p>
+      <h1 id="h1"><span class="ln"><span style="--i:0">Muhammad Zahid</span></span></h1>
+      <p class="hero-role">I build secure, well-crafted software, from low-level systems to the web.</p>
+      <div class="hero-cta"><a href="#work" class="btn-p mag">View my work</a><a href="#contact" class="btn-g mag">Contact me</a></div>
+    </div>
+    <dl class="facts">
+      <div><dt>Focus</dt><dd>Cybersecurity</dd></div>
+      <div><dt>Projects</dt><dd>4 built</dd></div>
+      <div><dt>Status</dt><dd><i class="dot"></i>Open to internships</dd></div>
+      <div><dt>Local time</dt><dd><span class="clock">--:--</span> PKT</dd></div>
+    </dl>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div class="track">
+    <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>C</span><span>x86 Assembly</span><span>Electron</span><span>Cybersecurity</span>
+    <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>C</span><span>x86 Assembly</span><span>Electron</span><span>Cybersecurity</span>
+  </div></div>
+
+  <section class="intro" id="about" data-side="left" data-aim="#reveal" data-pose="point" data-outfit="glasses" data-say="I like understanding software all the way down.">
+    <div class="intro-in">
+      <p id="reveal">I'm Muhammad Zahid, a Computer Science student at Air University in Pakistan. I like understanding software all the way down: I've written a small operating system in x86 Assembly and C, and I build web apps with HTML, CSS and React. Now I'm pointing that curiosity at cybersecurity, learning how systems get attacked so I can learn to defend them.</p>
+      <ul class="stats">
+        <li class="stat rv"><b data-to="4">0</b><span>Projects built</span></li>
+        <li class="stat rv" style="--d:1"><b data-to="11">0</b><span>Pages in EduTrack</span></li>
+        <li class="stat rv" style="--d:2"><b data-to="2">0</b><span>Low-level languages: Assembly and C</span></li>
+        <li class="stat rv" style="--d:3"><b data-to="3">0</b><span>Certifications on my roadmap</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div id="work"><div id="scenes"></div></div>
+
+  <section class="skills" id="skills" data-side="left" data-aim=".sk-grid" data-pose="point" data-outfit="glasses" data-say="This is my toolbox. I add to it every semester.">
+    <div class="sk-in">
+      <span class="eyebrow rv">Skills</span>
+      <h2 class="rv">Toolbox</h2>
+      <p class="lead rv" style="--d:1">What I build with today, and what I am learning next.</p>
+      <div class="sk-grid">
+        <article class="sk rv"><div class="sk-i"><span class="st using">Using</span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><h3>Web</h3><p>Responsive, clean interfaces and web apps.</p><ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>React</li></ul></div></article>
+        <article class="sk rv" style="--d:1"><div class="sk-i"><span class="st using">Using</span><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><h3>Systems</h3><p>Low-level programming and how a computer boots.</p><ul><li>C</li><li>x86 Assembly</li><li>Bare-metal OS</li></ul></div></article>
+        <article class="sk rv" style="--d:2"><div class="sk-i"><span class="st using">Using</span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>Desktop</h3><p>Cross-platform apps built with web technology.</p><ul><li>Electron</li><li>Task reminders</li></ul></div></article>
+        <article class="sk rv" style="--d:3"><div class="sk-i"><span class="st learning">Learning</span><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Security</h3><p>Thinking like an attacker to defend better.</p><ul><li>CIA triad</li><li>Encryption</li><li>Attack types</li><li>CTFs</li></ul></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="journey" id="journey" data-side="right" data-aim="#tl" data-pose="point" data-outfit="none" data-say="Here is where I have been, and where I am heading.">
+    <div class="jn-in">
+      <span class="eyebrow rv">Experience</span>
+      <h2 class="rv">Journey</h2>
+      <p class="lead dark rv" style="--d:1">A short timeline of what I have done and where I am heading.</p>
+      <div class="tl" id="tl"><div class="tl-fill" id="tlFill"></div>
+        <article class="rv"><span class="tag">Now</span><h3>BSCS at Air University</h3><p>Building strong foundations in programming and core computer science, starting with Programming Fundamentals.</p></article>
+        <article class="rv"><span class="tag">Built</span><h3>Four projects so far</h3><p>MinOS, EduTrack, TaskMaster Pro and an AI-powered NET practice site. Each one taught me a different layer of the stack.</p></article>
+        <article class="rv"><span class="tag">Next</span><h3>Hands-on security practice</h3><p>CTF challenges and a home lab, because the best way to learn how systems break is to practise on my own.</p></article>
+        <article class="rv"><span class="tag">Goal</span><h3>Industry certifications</h3><p>Security+, CEH and OSCP are on my roadmap as I move toward a career in cybersecurity.</p></article>
+        <article class="rv"><span class="tag">Beyond code</span><h3>Technology meets business</h3><p>I'm curious about the business side of tech, including Pakistan's IT and call-centre industry.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid" id="projects" data-side="badge" data-pose="idle" data-outfit="glasses" data-say="">
+    <header class="rv"><div><span class="eyebrow">Projects</span><h2>All work</h2></div><span>4 projects</span></header>
+    <p class="lead dark rv" style="--d:1">Each one was built to learn a different layer of the stack.</p>
+    <ul class="cards" id="cards"></ul>
+  </section>
+</main>
+
+<footer class="contact" id="contact" data-side="right" data-aim="#copyEmail" data-pose="wave" data-outfit="none" data-say="Write me anytime. Click and it is copied.">
+  <span class="eyebrow rv">Contact</span>
+  <h2 class="rv">Got a project?</h2>
+  <p class="rv" style="--d:1">I'm open to internships, collaborations and good conversations about security.</p>
+  <button class="email mag rv" style="--d:2" id="copyEmail" data-email="your.email@example.com" type="button">your.email@example.com</button>
+  <p class="copied" id="copied" role="status" aria-live="polite"></p>
+  <div class="links rv" style="--d:3"><a href="#">LinkedIn &#8599;</a><a href="#">GitHub &#8599;</a></div>
+  <dl class="spec now rv" style="--d:4">
+    <div><dt>Studying</dt><dd>Computer Science, Air University</dd></div>
+    <div><dt>Aiming for</dt><dd>Security+, CEH and OSCP</dd></div>
+    <div><dt>Local time</dt><dd><span class="clock">--:--</span> PKT, Pakistan</dd></div>
+  </dl>
+  <div class="foot"><span>&copy; 2026 Muhammad Zahid</span><a href="#top">Back to top &#8593;</a></div>
+</footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, sm = t => t * t * (3 - 2 * t);
+const wt = (el, v) => { if (el._t !== v) { el._t = v; el.style.transform = v; } };   /* write a transform only when it changed */
+const f2 = n => Math.round(n * 100) / 100;
+
+/* Damped spring. Near-critical damping = smooth, no wobble. Lower damping = natural follow-through. */
+class Sp {
+  constructor(x, k = 60, d = 15.5) { this.x = x; this.v = 0; this.t = x; this.k = k; this.d = d; }
+  step(dt) {
+    if (reduce) { this.x = this.t; this.v = 0; return this.x; }
+    const n = Math.ceil(dt / .008), h = dt / n;
+    for (let i = 0; i < n; i++) { this.v += (this.k * (this.t - this.x) - this.d * this.v) * h; this.x += this.v * h; }
+    return this.x;
+  }
+}
+
+/* ---------- Small UI mockups used in the project scenes and cards ---------- */
+const UI = {
+  edu: [
+    `<div class="pn dark"><div class="top"><b>Dashboard</b><span>Sample data</span></div><div class="k3"><div><small>Attendance</small><b>92%</b></div><div><small>Assignments</small><b>5 due</b></div><div><small>Next exam</small><b>Fri</b></div></div><p class="r">Programming Fundamentals<em>Lab due Fri</em></p><p class="r">Calculus<em>Quiz Mon</em></p><p class="r">English<em>Report Wed</em></p></div>`,
+    `<div class="pn dark"><div class="top"><b>Timetable</b><span>This week</span></div><div class="tt"><s>Mon</s><s>Tue</s><s>Wed</s><s>Thu</s><s>Fri</s><u>PF</u><u class="b">Math</u><u>Eng</u><u class="b">PF Lab</u><u>Phy</u><u class="b">Eng</u><u>PF</u><u class="b">Math</u><u>Phy</u><u>Lab</u></div></div>`,
+    `<div class="pn dark"><div class="top"><b>Study hours</b><span>This week</span></div><div class="bars">${['M', 'T', 'W', 'T', 'F'].map(d => `<div class="col"><u></u><s>${d}</s></div>`).join('')}</div></div>`],
+  os: [
+    `<div class="pn os"><pre>MinOS 1.0\n&gt; bootloader ok\n&gt; protected mode\n&gt; loading kernel...</pre></div>`,
+    `<div class="pn os"><pre>void kernel_main() {\n  init_screen();\n  init_keyboard();\n  draw_desktop();\n}</pre></div>`,
+    `<div class="pn dk"><div class="menu"><span>File</span><span>Edit</span><span>View</span></div><div class="win2"><b>Welcome to MinOS</b><p>Built from scratch.</p></div><div class="dock"><i></i><i></i><i></i><i></i></div></div>`],
+  net: [
+    `<div class="pn"><div class="top"><b>Chapter 4: Data Structures</b></div><p class="q">Which data structure follows LIFO order?</p><p class="o">A. Queue</p><p class="o on">B. Stack</p><p class="o">C. Array</p><p class="o">D. Tree</p></div>`,
+    `<div class="pn"><div class="top"><b>Mock test</b><span>Q3 of 20 &middot; 24:10</span></div><div class="prog"><i></i></div><p class="q">What does CPU stand for?</p><p class="o">A. Central Process Unit</p><p class="o on">B. Central Processing Unit</p><p class="o">C. Computer Personal Unit</p></div>`,
+    `<div class="pn"><div class="top"><b>Result</b><span>Mock test 1</span></div><div class="big">17/20</div><div class="prog"><i style="width:85%"></i></div><p class="r">Accuracy<em>85%</em></p><p class="r">Weakest chapter<em>Networks</em></p></div>`],
+  tm: `<div class="pn tm"><div class="top"><b>Reminders</b><span>Today</span></div><p class="r">Submit lab report<em>5:00 PM</em></p><p class="r">Study for quiz<em>7:30 PM</em></p><p class="r">Revise notes<em>9:00 PM</em></p></div>`
+};
+const scratchBox = t => `<div class="sb"><div class="prize"><small>MinOS is written in</small><b>${t}</b></div><canvas width="640" height="360"></canvas></div>`;
+
+/* ---------- Project scenes ---------- */
+const scenes = [
+  { name: 'EduTrack', url: 'edutrack', bg: '#0c3a4b', fg: '#fff', c: '#2563eb', side: 'left', outfit: 'none', meta: ['HTML5', 'CSS3', '11 pages'], labels: ['Dashboard', 'Timetable', 'Analytics'], win: UI.edu, ph: UI.edu,
+    steps: ['EduTrack is a student academic management website built with pure HTML5 and CSS3. No frameworks, no JavaScript.', 'Eleven linked pages: dashboard, attendance, assignments, timetable, exams, study planner and more.', 'A dark navy and blue design with clean white cards. The tagline: your academic life, under control.'] },
+  { name: 'MinOS', url: 'minos', bg: '#b9b3f1', fg: '#1b1740', c: '#4b3fd1', side: 'right', outfit: 'glasses', meta: ['x86 Assembly', 'C', 'Bare-metal'], labels: ['Boot', 'Kernel', 'Desktop'], win: null, prize: 'x86 Assembly + C', ph: UI.os,
+    steps: ['MinOS is a complete operating system that runs on bare metal, with no other OS underneath.', 'What is it written in? Scratch the card and see.', 'It even has a macOS-inspired interface. Building it showed me what happens before an app ever runs.'] },
+  { name: 'NET Practice', url: 'net-practice', bg: '#f1c232', fg: '#2a2100', c: '#d9480f', side: 'left', outfit: 'glasses', meta: ['React', 'JavaScript', 'AI-powered'], labels: ['Chapter MCQs', 'Mock test', 'Score'], win: UI.net, ph: UI.net,
+    steps: ['An AI-powered practice website for the NET exam, built with React.', 'Chapter-wise multiple choice questions, plus full-length practice tests.', 'A NET-style interface, so practising feels like the real exam.'] }
+];
+scenes.forEach(s => {
+  const el = document.createElement('section');
+  el.className = 'scene'; el.dataset.side = s.side; el.dataset.pose = 'point'; el.dataset.outfit = s.outfit; el.dataset.say = s.steps[0];
+  el.style.cssText = `--bg:${s.bg};--fg:${s.fg};--c:${s.c}`; el.dataset.dir = s.side === 'left' ? 1 : -1; el.dataset.aim = '.stage';
+  const cls = s.side === 'left' ? 'to-r' : 'to-l';
+  el.innerHTML = `<div class="stick"><h3 class="ptitle">${s.name}</h3><ul class="meta">${s.meta.map(m => `<li>${m}</li>`).join('')}</ul><a class="pill mag" href="#">View project</a>
+    <div class="stage ${cls}" data-step="0">
+      <div class="win"><div class="bar"><span></span><span></span><span></span><em>${s.url}.pk</em></div><div class="scr">${s.prize ? scratchBox(s.prize) : s.win.join('')}</div></div>
+      <div class="phone"><div class="scr">${s.ph.join('')}</div></div>
+    </div>
+    <div class="info ${cls}"><div class="cnt"><b>01</b> / 03</div><p>${s.labels[0]}</p></div></div>
+    <div class="marks">${s.steps.map((t, k) => `<i data-k="${k}" data-say="${t}"></i>`).join('')}</div>`;
+  el._labels = s.labels; $('#scenes').appendChild(el);
+});
+const stepObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const sc = e.target.closest('.scene'), k = +e.target.dataset.k;
+  $('.stage', sc).dataset.step = k; $('.cnt b', sc).textContent = '0' + (k + 1); $('.info p', sc).textContent = sc._labels[k];
+  pose = 'point'; say(e.target.dataset.say);
+}), { rootMargin: '-50% 0px -50% 0px' });
+$$('.marks i').forEach(i => stepObs.observe(i));
+
+/* ---------- Work cards with real previews ---------- */
+$('#cards').innerHTML = [
+  ['EduTrack', 'HTML5 · CSS3 · 11 pages', UI.edu[0], '#2563eb'],
+  ['MinOS', 'x86 Assembly · C · Bare-metal OS', UI.os[2], '#4b3fd1'],
+  ['NET Practice', 'React · AI-powered', UI.net[1], '#d9480f'],
+  ['TaskMaster Pro', 'Electron · Desktop reminders', UI.tm, '#0f766e']
+].map(([n, m, ui, c], i) => `<li class="rv" style="--d:${i % 2}"><a href="#"><div class="cv" style="--c:${c}">${ui}</div><b>${n}</b><small>${m}</small></a></li>`).join('');
+
+/* ---------- Reveal on scroll ---------- */
+const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } }), { threshold: .12 });
+$$('.rv').forEach(el => rvObs.observe(el));
+
+/* ---------- Build the guide from baked layers ---------- */
+const R = { body: [40, 250, 320, 190], armU: [266, 312, 68, 150], armF: [266, 418, 68, 196], head: [40, 10, 320, 300] };
+async function renderArt(id, dither) {
+  const [x, y, w, h] = R[id], S = 2, ser = new XMLSerializer(), g = $('#a-' + id);
+  const inner = [...g.childNodes].map(n => ser.serializeToString(n)).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w * S}" height="${h * S}" viewBox="${x} ${y} ${w} ${h}">${ser.serializeToString($('#art defs'))}<g${dither ? ' filter="url(#dither)"' : ''}>${inner}</g></svg>`;
+  const img = new Image();
+  await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+  const c = document.createElement('canvas'); c.width = w * S; c.height = h * S; c.getContext('2d').drawImage(img, 0, 0);
+  return c.toDataURL('image/png');
+}
+const P = $('#char'), clip = $('#clip'), rig = $('#rig'), arm = $('#arm'), fore = $('#fore'), head = $('#head'), eyes = $('#eyes'), eyeEls = $$('.eye', eyes), skullEl = $('#skull'), faceEl = $('#face');
+const syaw = new Sp(0, 80, 13), armVis = new Sp(0, 90, 15);
+let curSec = null;
+const bubble = $('#bubble'), mo = $('#mo'), smile = $('#smile');
+let started = false;
+(async () => {
+  const urls = {};
+  await Promise.all(Object.keys(R).map(async id => { try { urls[id] = await renderArt(id, true); } catch (e) { try { urls[id] = await renderArt(id, false); } catch (e2) {} } }));
+  const imgs = $$('img[data-art]');
+  imgs.forEach(im => { const id = im.dataset.art, [x, y, w, h] = R[id], lx = im.dataset.x ? +im.dataset.x : x;
+    Object.assign(im.style, { left: lx / 4 + '%', top: y / 4.4 + '%', width: w / 4 + '%', height: h / 4.4 + '%' }); if (urls[id]) im.src = urls[id]; });
+  await Promise.all(imgs.map(im => im.decode ? im.decode().catch(() => {}) : 0));
+  P.classList.add('ready'); rise.t = 0;
+  setTimeout(() => { started = true; say(heroMsg()); }, 1300);
+})();
+
+/* ---------- Guide state ---------- */
+const spx = new Sp(innerWidth * .8, 60, 15.5), sbt = new Sp(0, 36, 12), sf = new Sp(-1, 50, 12.5), sSh = new Sp(0, 60, 11), sEl = new Sp(0, 75, 9),
+      sh = new Sp(0, 90, 13), ex = new Sp(0, 260, 24), ey = new Sp(0, 260, 24), sq = new Sp(0, 380, 13), spin = new Sp(0, 36, 8),
+      slift = new Sp(0, 130, 17), rise = new Sp(1, 26, 10.2);
+let side = 'right', pose = 'idle', badge = false, manual = null, held = false, moved = 0, landed = true, lift = 0, vy = 0, tx = innerWidth * .8, T = 0, last = performance.now();
+const ptr = { x: innerWidth * .6, y: innerHeight * .5, t: 0 };
+let seen = false; try { seen = localStorage.getItem('zahid-seen'); localStorage.setItem('zahid-seen', '1'); } catch (e) {}
+const heroMsg = () => seen ? 'Welcome back. Scroll to see what is new.' : 'Hello, I am Zahid. Scroll to see my work.';
+
+/* speech bubble */
+const bs = { x: new Sp(0, 80, 17.9), y: new Sp(0, 80, 17.9), s: new Sp(0, 160, 18), show: false };
+let bt, swap, bw = 200, bh = 60, bubDirty = true, blinkT = 0, lastBl = -1;
+function say(msg) {
+  clearTimeout(bt); clearTimeout(swap);
+  if (!msg) { bs.show = false; return; }
+  const put = () => { bubble.textContent = msg; bubDirty = true; bs.show = true; };
+  if (bs.show && bubble.textContent !== msg) { bs.show = false; swap = setTimeout(put, 240); } else put();
+  bt = setTimeout(() => bs.show = false, 5000);
+}
+function enter(s) {
+  side = s.dataset.side; badge = side === 'badge'; pose = s.dataset.pose; curSec = s;
+  const o = manual || s.dataset.outfit;
+  if (P.dataset.outfit !== o) { P.dataset.outfit = o; sq.v += 4; }
+  if (started) say(s.classList.contains('hero') ? heroMsg() : s.dataset.say);
+}
+const secObs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && enter(e.target)), { rootMargin: '-50% 0px -50% 0px' });
+$$('[data-side]').forEach(s => secObs.observe(s));
+
+let magDirty = false;
+addEventListener('pointermove', e => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = performance.now(); magDirty = true; cs.x.t = e.clientX; cs.y.t = e.clientY;
+  cs.s.t = e.target.closest && e.target.closest('a,button,.sk-i,.hit,canvas') ? 2.2 : 1; }, { passive: true });
+P.addEventListener('pointerdown', e => {
+  held = true; moved = 0; landed = false; e.target.setPointerCapture(e.pointerId);
+  slift.x = lift; slift.v = vy; mo.style.display = 'block'; smile.style.display = 'none'; say('Careful, I am being lifted.');
+});
+P.addEventListener('pointermove', () => { if (held) moved++; });
+const drop = () => {
+  if (!held) return; held = false; vy = slift.v; mo.style.display = ''; smile.style.display = '';
+  if (moved < 3) { landed = true; say(['You can pick me up and move me.', 'Scroll to see my projects.', 'Feel free to get in touch below.'][Math.floor(Math.random() * 3)]); }
+};
+P.addEventListener('pointerup', drop); P.addEventListener('pointercancel', drop);
+setInterval(() => { blinkT = .16; }, 3400);
+
+/* ---------- Page state (measured once, never read inside the frame loop) ---------- */
+const hero = $('#hero'), h1 = $('#h1'), rp = $('#reveal'), nav = $('#nav'), prog = $('#progress'), cur = $('#cursor'), tl = $('#tl'), tlFill = $('#tlFill'), tlItems = $$('.tl article');
+rp.innerHTML = rp.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
+const words = $$('span', rp), sceneS = $$('.scene').map(el => ({ el, sp: 0, top: 0, h: 0, win: $('.win', el), ph: $('.phone', el), title: $('.ptitle', el), dir: +el.dataset.dir }));
+const mags = $$('.mag').map(el => ({ el, cx: 0, cy: 0, w: 0, tx: 0, ty: 0, x: 0, y: 0, s: 1, ts: 1 }));
+const tilts = $$('.sk-i').map(el => ({ el, rx: 0, ry: 0, tx: 0, ty: 0 }));
+tilts.forEach(t => {
+  t.el.addEventListener('pointermove', e => { const r = t.el.getBoundingClientRect(); t.ty = ((e.clientX - r.left) / r.width - .5) * 12; t.tx = -((e.clientY - r.top) / r.height - .5) * 12; });
+  t.el.addEventListener('pointerleave', () => { t.tx = t.ty = 0; });
+});
+const cs = { x: new Sp(0, 260, 32), y: new Sp(0, 260, 32), s: new Sp(1, 200, 20) };
+let H = 1, W = 1, vw = innerWidth, vh = innerHeight, docH = 1, rpTop = 0, rpH = 1, tlTop = 0, tlH = 1, itemTops = [], ssy = scrollY, ip = -1, lastY = scrollY, lastIp = -1;
+const aimPt = new Map();
+function measure() {
+  const at = el => el.getBoundingClientRect().top + scrollY;
+  H = P.offsetHeight; W = P.offsetWidth; vw = innerWidth; vh = innerHeight; docH = document.documentElement.scrollHeight - vh;
+  sceneS.forEach(s => { s.top = at(s.el); s.h = s.el.offsetHeight; });
+  rpTop = at(rp); rpH = rp.offsetHeight; tlTop = at(tl); tlH = tl.offsetHeight; itemTops = tlItems.map(at);
+  aimPt.clear();
+  $$('[data-side]').forEach(s => { const t = (s.dataset.aim && $(s.dataset.aim, s)) || s, r = t.getBoundingClientRect();
+    aimPt.set(s, { x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2, pin: s.classList.contains('scene'), yv: vh * .45 }); });
+}
+measure(); addEventListener('resize', () => { clearTimeout(measure._t); measure._t = setTimeout(measure, 120); });
+addEventListener('load', measure); if (document.fonts) document.fonts.ready.then(measure); setTimeout(measure, 600);
+
+/* nav highlight, counters, clock */
+const navLinks = $$('.links-n a, .nav .pill');
+const navObs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && navLinks.forEach(a => a.classList.toggle('on', a.dataset.n === e.target.id))), { rootMargin: '-50% 0px -50% 0px' });
+['about', 'work', 'skills', 'journey', 'contact'].forEach(id => navObs.observe($('#' + id)));
+const cObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cObs.unobserve(e.target);
+  const b = $('b', e.target), to = +b.dataset.to, t0 = performance.now();
+  (function tick(n) { const p = Math.min(1, (n - t0) / 1700); b.textContent = Math.round(to * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(tick); })(t0);
+}), { threshold: .6 });
+$$('.stat').forEach(s => cObs.observe(s));
+const tickClock = () => { const t = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }); $$('.clock').forEach(c => c.textContent = t); };
+tickClock(); setInterval(tickClock, 20000);
+
+let scrollSpeed = 0, prevSy = scrollY;
+/* ---------- Frame loop: reads first, then writes ---------- */
+function frame(now) {
+  /* READ (cheap, and only when needed) */
+  if (bubDirty) { bw = bubble.offsetWidth; bh = bubble.offsetHeight; bubDirty = false; }
+  if (magDirty) { magDirty = false; mags.forEach(m => { const r = m.el.getBoundingClientRect(); m.cx = r.left + r.width / 2; m.cy = r.top + r.height / 2; m.w = r.width;
+    const dx = ptr.x - m.cx, dy = ptr.y - m.cy, near = Math.hypot(dx, dy) < Math.max(m.w, 90) * .9; m.tx = near ? dx * .28 : 0; m.ty = near ? dy * .35 : 0; m.ts = near ? 1.06 : 1; }); }
+  const dt = Math.min(.033, (now - last) / 1000) || .016; last = now; T += dt;
+  const narrow = vw < 760, sy = scrollY;
+  /* scroll speed (0..1) drives his walk, lean and arm sway, so he reacts to how you scroll */
+  const dsy = Math.abs(sy - prevSy) / dt; prevSy = sy; scrollSpeed += (clamp(dsy / 1800, 0, 1) - scrollSpeed) * (1 - Math.exp(-dt * 10));
+
+  /* --- guide position: low-pass the target, then a critically damped spring follows it --- */
+  const target = held ? ptr.x : badge ? 62 : side === 'left' ? W / 2 + vw * .02 : vw - W / 2 - vw * .02;
+  tx += (target - tx) * (1 - Math.exp(-dt * (held ? 22 : 3.4)));
+  spx.t = tx; const px = spx.step(dt);
+  if (held) { slift.t = Math.max(0, vh - ptr.y - H * .75); lift = Math.max(0, slift.step(dt)); vy = slift.v; }
+  else {
+    vy -= 2800 * (H / 460) * dt; lift += vy * dt;
+    if (lift <= 0) { lift = 0; if (vy < -300 * H / 460) { sq.v += Math.min(7, -vy / (190 * H / 460)); vy = -vy * .3; } else { vy = 0; if (!landed) { landed = true; say('That was a bump.'); } } }
+    slift.x = lift;
+  }
+  sbt.t = badge ? 1 : 0; const tb = sbt.step(dt), tc = sm(clamp(tb, 0, 1));
+  const spd = Math.max(clamp(Math.abs(spx.v) / 700, 0, 1), scrollSpeed), walk = Math.sin(T * 9) * 4 * spd * (1 - tc);
+  const py = -lift + tb * (.61 * H - 61.2) + rise.step(dt) * H * 1.15 + walk;
+  wt(P, `translate3d(${f2(px - W / 2)}px,${f2(py)}px,0)`);
+  wt(clip, `scale(${f2(lerp(1, 149 / H, tc) * 1000) / 1000})`);
+  const cp = tc > .002 ? `circle(${f2(lerp(H * 1.5, 124 * H / 440, tc))}px at 50% 39%)` : 'none'; if (clip._cp !== cp) { clip._cp = cp; clip.style.clipPath = cp; }
+  P.classList.toggle('is-badge', tc > .5);
+
+  /* --- body: turn, lean, squash, spin --- */
+  sf.t = side === 'left' ? 1 : -1; const fx = sf.step(dt), sqv = sq.step(dt), lean = clamp(spx.v * .004 + scrollSpeed * 2 * (side === "left" ? 1 : -1), -6, 6);
+  wt(rig, `rotate(${f2(lean + spin.step(dt))}deg) scale(${f2(fx * (1 + sqv * .1))},${f2((1 - sqv * .22) * (1 + Math.sin(T * 1.8) * .004))})`);
+  if (Math.abs(spin.t - spin.x) < .3 && Math.abs(spin.v) < 1 && spin.t >= 360) { spin.t -= 360; spin.x -= 360; }
+
+  /* --- arm: points at the content of the current section, waves in contact, otherwise rests --- */
+  let a1, a2;
+  const ap = aimPt.get(curSec);
+  if (held) { a1 = -150 + 12 * Math.sin(T * 9); a2 = -20 + 25 * Math.sin(T * 7 + 1); }
+  else if (pose === 'point' && ap) {
+    const shX = px + fx * .25 * W, shY = vh - H + py + .773 * H;
+    const tgX = ap.x, tgY = ap.pin ? ap.yv : ap.y - sy;
+    const dxl = (tgX - shX) * Math.sign(fx || 1), dyl = tgY - shY;
+    a1 = clamp(Math.atan2(-dxl, dyl) * 180 / Math.PI, -165, 165) + Math.sin(T * 2.2) * 1.5;
+    a2 = 2 * Math.sin(T * 2.4);
+  }
+  else if (pose === 'wave') { a1 = -100 + 3 * Math.sin(T * 2); a2 = -88 + 20 * Math.sin(T * 8); }
+  else { a1 = 4 + 2 * Math.sin(T * 1.1); a2 = -5 + 3 * Math.sin(T * 1.3 + 1); }
+  sSh.t = a1; sEl.t = a2;
+  wt(arm, `rotate(${f2(sSh.step(dt))}deg)`); wt(fore, `rotate(${f2(sEl.step(dt))}deg)`);
+  armVis.t = (held || pose === 'point' || pose === 'wave') ? 1 : 0;
+  const av = f2(clamp(armVis.step(dt), 0, 1)); if (arm._o !== av) { arm._o = av; arm.style.opacity = av; }
+
+  /* --- head: turns like a 3D head toward the cursor (features shift more than the skull), eyes follow --- */
+  const hx = px, hy = vh - H * .61 + py;
+  let dx = ptr.x - hx, dy = ptr.y - hy;
+  if (now - ptr.t > 3500) { dx = Math.sin(T * .6) * 300; dy = Math.cos(T * .45) * 120; }
+  const d = Math.hypot(dx, dy) || 1, k = Math.min(9, d / 40), ks = H / 440;
+  ex.t = dx / d * k; ey.t = dy / d * k * .8;
+  wt(eyes, `translate(${f2(ex.step(dt) * ks)}px,${f2(ey.step(dt) * ks)}px)`);
+  syaw.t = clamp(dx / (vw * .3), -1, 1);
+  const yaw = syaw.step(dt), ay = Math.abs(yaw);
+  wt(skullEl, `translateX(${f2(-yaw * 4 * ks)}px) scaleX(${f2(1 - ay * .1)})`);
+  wt(faceEl, `translateX(${f2(yaw * 11 * ks)}px) scaleX(${f2(1 - ay * .14)})`);
+  sh.t = clamp(-dy / vh * 10, -5, 5) + 1.2 * Math.sin(T * .8); wt(head, `rotate(${f2(sh.step(dt))}deg)`);
+  blinkT = Math.max(0, blinkT - dt); const bl = blinkT > 0 ? f2(1 - Math.sin(clamp(blinkT / .16, 0, 1) * Math.PI) * .9) : 1;
+  if (bl !== lastBl) { lastBl = bl; eyeEls.forEach(e => e.style.transform = `scaleY(${bl})`); }
+
+  /* --- speech bubble follows his head --- */
+  bs.s.t = bs.show ? 1 : 0; const bsv = bs.s.step(dt);
+  const Rr = lerp(124 * H / 440, 42, tc);
+  let bx, by;
+  if (narrow && !badge) { bx = hx - bw / 2; by = hy - Rr - bh - 12; }
+  else if (side === 'right' && !badge) { bx = hx - Rr - 18 - bw; by = hy - bh / 2 - Rr * .25; }
+  else { bx = hx + Rr + 18; by = hy - bh / 2 - (badge ? 0 : Rr * .25); }
+  bs.x.t = clamp(bx, 8, vw - bw - 8); bs.y.t = clamp(by, 8, vh - bh - 8);
+  wt(bubble, `translate3d(${f2(bs.x.step(dt))}px,${f2(bs.y.step(dt))}px,0) scale(${f2(.84 + .16 * clamp(bsv, 0, 1.05))})`);
+  const bo = f2(clamp(bsv * 1.4, 0, 1)); if (bubble._o !== bo) { bubble._o = bo; bubble.style.opacity = bo; }
+
+  /* --- page: smoothed scroll drives hero depth, text reveal, scene parallax, timeline --- */
+  ssy += (sy - ssy) * (reduce ? 1 : 1 - Math.exp(-dt * 9));
+  prog.style.transform = `scaleX(${f2(docH > 0 ? sy / docH : 0)})`;
+  if (Math.abs(sy - lastY) > 6) { nav.classList.toggle('hide', sy > lastY && sy > 140); lastY = sy; }
+  nav.classList.toggle('solid', sy > 60);
+  if (!reduce) {
+    if (ssy < vh * 1.2) { const hp = clamp(ssy / vh, 0, 1); wt(hero, `scale(${f2(1 - hp * .04)})`); wt(h1, `translate3d(0,${f2(ssy * .14)}px,0)`); }
+    sceneS.forEach(s => {
+      if (ssy < s.top - vh || ssy > s.top + s.h) return;
+      s.sp += (clamp((ssy - s.top) / (s.h - vh), 0, 1) - s.sp) * (1 - Math.exp(-dt * 5)); const q = s.sp;
+      wt(s.win, `translate3d(0,${f2(lerp(30, -30, q))}px,0) rotate(${f2(lerp(-.8, .8, q) * s.dir)}deg)`);
+      wt(s.ph, `translate3d(0,${f2(lerp(60, -70, q))}px,0) rotate(${f2(lerp(-4, 4, q) * s.dir)}deg)`);
+      wt(s.title, `translate3d(${f2(lerp(0, -22, q))}px,0,0)`);
+    });
+  }
+  const pr = clamp((ssy + vh * .85 - rpTop) / (rpH + vh * .3), 0, 1);
+  if (Math.abs(pr - lastIp) > .0008 || reduce) { lastIp = pr; const n = words.length + 5;
+    words.forEach((w, i) => { const o = f2(.16 + .84 * clamp((pr * n - i) / 5, 0, 1)); if (w._o !== o) { w._o = o; w.style.opacity = o; } }); }
+  if (ssy + vh > tlTop && ssy < tlTop + tlH) {
+    wt(tlFill, `scaleY(${f2(clamp((ssy + vh * .6 - tlTop) / tlH, 0, 1))})`);
+    tlItems.forEach((a, i) => a.classList.toggle('on', ssy + vh * .62 > itemTops[i]));
+  }
+
+  /* --- small touches: skill-card tilt, cursor ring, magnetic buttons --- */
+  tilts.forEach(t => {
+    t.rx += (t.tx - t.rx) * .12; t.ry += (t.ty - t.ry) * .12;
+    const v = Math.abs(t.rx) + Math.abs(t.ry) > .02 ? `perspective(800px) rotateX(${f2(t.rx)}deg) rotateY(${f2(t.ry)}deg)` : ''; wt(t.el, v);
+  });
+  wt(cur, `translate3d(${f2(cs.x.step(dt))}px,${f2(cs.y.step(dt))}px,0) translate(-50%,-50%) scale(${f2(cs.s.step(dt))})`);
+  mags.forEach(m => {
+    m.x += (m.tx - m.x) * .16; m.y += (m.ty - m.y) * .16; m.s += (m.ts - m.s) * .16;
+    wt(m.el, Math.abs(m.x) + Math.abs(m.y) > .05 || Math.abs(m.s - 1) > .002 ? `translate3d(${f2(m.x)}px,${f2(m.y)}px,0) scale(${f2(m.s)})` : '');
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Scratch card: foil, scratch with a smooth stroke, reveals at about half cleared ---------- */
+$$('.sb canvas').forEach(cv => {
+  const g = cv.getContext('2d', { willReadFrequently: true }), W = cv.width, H2 = cv.height;
+  const foil = () => {
+    const gr = g.createLinearGradient(0, 0, W, H2); gr.addColorStop(0, '#c9ccd6'); gr.addColorStop(.5, '#f2f4fa'); gr.addColorStop(1, '#a9aec0');
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = gr; g.fillRect(0, 0, W, H2);
+    for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(255,255,255,${(Math.random() * .4).toFixed(2)})`; g.fillRect(Math.random() * W, Math.random() * H2, 2 + Math.random() * 22, 1); }
+    g.fillStyle = '#1b1740'; g.font = '700 42px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('SCRATCH HERE', W / 2, H2 / 2 - 16);
+    g.font = '500 22px system-ui,sans-serif'; g.fillStyle = '#4b4780'; g.fillText('to see what the project is written in', W / 2, H2 / 2 + 26);
+  };
+  foil();
+  let down = false, lastP = null, done = false, moves = 0;
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H2 / r.height }; };
+  const cut = (p, q) => { g.globalCompositeOperation = 'destination-out'; g.lineCap = g.lineJoin = 'round'; g.lineWidth = 60; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke(); };
+  const check = () => {
+    if (done) return;
+    const d = g.getImageData(0, 0, W, H2).data; let clear = 0, total = 0;
+    for (let i = 3; i < d.length; i += 32) { total++; if (d[i] < 16) clear++; }
+    if (clear / total > .5) {
+      done = true; cv.style.transition = 'opacity .9s'; cv.style.opacity = 0; setTimeout(() => cv.remove(), 950);
+      say('Revealed: x86 Assembly and C.');
+    }
+  };
+  cv.addEventListener('pointerdown', e => { if (done) return; down = true; lastP = pos(e); cv.setPointerCapture(e.pointerId); cut(lastP, lastP); });
+  cv.addEventListener('pointermove', e => { if (!down || done) return; const p = pos(e); cut(lastP, p); lastP = p; if (++moves % 12 === 0) check(); });
+  cv.addEventListener('pointerup', () => { down = false; check(); });
+});
+
+/* ---------- Click to copy ---------- */
+const btn = $('#copyEmail'), note = $('#copied');
+btn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(btn.dataset.email); note.textContent = 'Copied! Talk soon.'; say('Copied! Talk soon.'); sq.v += 4; }
+  catch (e) { note.textContent = 'Copy failed. Select the email and copy it.'; }
+});
+</script>
+</body>
+</html>
